@@ -135,10 +135,10 @@ function build(s){
   const html=SETS[n].map(key=>{
     const p=PANELS[key],prep=key==='prep',cab=s.cab&&!prep,total=prep&&s.total;
     const rows=(cab||total?6:7)-(s.size==='large'?1:0); // 字放大後每欄少一列
-    const base=cab?72:80,target=s.size==='large'?Math.round(base*1.2):base,extra=cab?110+target:0,gap=cab?0:target*GAP_EM; // 欄距跟著實際字級一起縮放
+    const base=cab?72:80,target=s.size==='large'?Math.round(base*1.5):base,extra=cab?110+target:0,gap=cab?0:target*GAP_EM; // 欄距跟著實際字級一起縮放
     const nos=Array.from({length:SAMPLE},(_,i)=>orderNo(s.format,p.start,i));
     const longest=Math.max(...allNos.map(no=>widthOf(no,target)));
-    const cols=Math.max(1,Math.min(cap,Math.floor(w/((longest+gap)*(s.size==='large'?1:TOLERANCE[s.density])+extra) /* 更大：固定 1.2 倍，不為了加欄縮字 */)));
+    const cols=Math.max(1,Math.min(cap,Math.floor(w/((longest+gap)*(s.size==='large'?1:TOLERANCE[s.density])+extra) /* 更大：固定 1.5 倍，不為了加欄縮字 */)));
     const per=rows*cols; // 訂單量固定為剛好填滿一頁
     const avail=w/cols-extra;
     if(!info||!prep) info={cols,cap,rows,per,target};
