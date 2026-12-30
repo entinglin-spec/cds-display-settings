@@ -28,6 +28,11 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
 .cell{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;line-height:1;font-variant-numeric:tabular-nums}
 .cab .cell{border-bottom:2px dashed var(--text);justify-content:space-evenly}
 .cab .grid .cell.last{border-bottom:0}
+.cell.alert{background:#f7dfe1;color:var(--alert)}
+.abn{display:flex;flex-direction:column;align-items:center}
+.abn .no{font-size:.85em;line-height:1}
+.abn small{font-size:32px;line-height:38px}
+.ask{width:144px;text-align:center;font-size:36px;flex:none}
 .badge{width:110px;height:90px;border-radius:20px;background:var(--text);color:#fff;font-size:64px;display:flex;align-items:center;justify-content:center;flex:none}
 .cabhead{height:110px;flex:none;display:grid;border-bottom:2px dashed var(--text)}
 .cabhead div{display:flex;justify-content:space-evenly;align-items:center;text-align:center;font-size:40px;line-height:44px}
@@ -93,7 +98,7 @@ const PANELS={
  take:{zh:'外帶取餐',en:'Takeout Pickup',head:'#5baea3',tint:'#d6ebe8',start:103},
  deli:{zh:'外送取餐',en:'Delivery Pickup',head:'#5baea3',tint:'#d6ebe8',start:205}};
 const SETS={1:['prep'],2:['prep','dine'],3:['prep','dine','take'],4:['prep','dine','take','deli']};
-const S={size:'default',density:'default',panels:2,ad:false,cab:false,total:false,format:'short'};
+const S={size:'default',density:'default',panels:2,ad:false,cab:false,total:false,alert:false,format:'short'};
 let compare=false;
 const SAMPLE=60; // 量最長單號用的樣本數，需大於單頁最多筆數
 
@@ -103,7 +108,8 @@ const SIM=[['format','單號格式',[['short','3 碼'],['four','4 碼'],['long',
  ['panels','看板欄位',[[1,'1'],[2,'2'],[3,'3'],[4,'4']]],
  ['ad','廣告版面',[[false,'無'],[true,'有']]],
  ['cab','取餐櫃',[[false,'無'],[true,'有']]],
- ['total','準備總數',[[false,'隱藏'],[true,'顯示']]]];
+ ['total','準備總數',[[false,'隱藏'],[true,'顯示']]],
+ ['alert','異常訂單',[[false,'無'],[true,'有']]]];
 
 const ctx=document.createElement('canvas').getContext('2d');
 const textW=(t,px)=>{ctx.font=`600 ${px}px "PingFang TC","Noto Sans TC",system-ui`;return ctx.measureText(t).width};
@@ -147,7 +153,11 @@ function build(s){
       const idx=i,last=i%rows===rows-1?' last':'';
       const no=nos[idx],need=widthOf(no,target)+gap,size=need>avail?Math.floor(target*avail/need):target;
       shown++;min=Math.min(min,size);if(size<target*.95)shrunk++;
-      cells+=`<div class="cell${last}" style="font-size:${size}px"><span class="no">${no}</span>${cab?`<span class="badge">${String(idx%40+1).padStart(2,'0')}</span>`:''}</div>`;
+      // 異常訂單：準備中第一筆；取餐櫃版型另在內用第一筆示範「請洽店家」
+      const bad=s.alert&&idx===0&&(prep||(cab&&key==='dine'));
+      const num=bad?`<span class="abn"><span class="no">${no}</span><small>異常訂單</small></span>`:`<span class="no">${no}</span>`;
+      const slot=!cab?'':bad?'<span class="ask">請洽店家</span>':`<span class="badge">${String(idx%40+1).padStart(2,'0')}</span>`;
+      cells+=`<div class="cell${bad?' alert':''}${last}" style="font-size:${size}px">${num}${slot}</div>`;
     }
     return `<section class="col${prep?' prep':''}${cab?' cab':''}" style="--head:${p.head};background:${p.tint}">
       <div class="head"><img src="${ICON[key]}" alt=""><span class="zh">${p.zh}</span><span class="en">${p.en}</span></div>
