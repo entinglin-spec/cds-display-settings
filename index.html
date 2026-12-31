@@ -425,11 +425,10 @@ function canEnlarge(){
 function locks(){
   const out={};
   if(!moreWorks(S.size)) out.density={value:'more',reason:S.size==='large'&&moreWorks('default')
-    ?'目前版型放大文字後，放不下更多欄。改回「預設」文字才能使用。'
-    :'目前版型與單號長度，放不下更多欄。'};
+    ?'文字改回「預設」才能增加欄數。'
+    :'目前版面無法增加欄數。'};
   if(S.size==='default'&&S.density==='more'&&!moreWorks('large'))
-    out.size={value:'large',reason:'目前版型放大文字後，「更多」會失效。要放大文字請先把欄數改回「預設」。'};
-  if(!canEnlarge()) out.size={value:'large',reason:'目前版型與單號長度，文字無法再放大。'};
+    out.size={value:'large',reason:'欄數改回「預設」才能放大文字。'};
   return out;
 }
 function controls(id,defs,lock={}){
@@ -453,8 +452,8 @@ function refresh(){
   if(S.size==='large'&&!canEnlarge()) S.size='default';
   if(S.density==='more'&&!moreWorks(S.size)) S.density='default';
   controls('settings',SETTINGS,locks());controls('sim',SIM,isWide(S)
-    ?{panels:{value:[1,3,4],reason:'橫式廣告固定為「請取餐＋準備中」兩區。'}}
-    :isPortrait(S)&&S.panels===1&&S.cab?{total:{value:true,reason:'直立螢幕 1 區塊開取餐櫃時顯示「內用取餐」，沒有準備總數。'}}:{});render();
+    ?{panels:{value:[1,3,4],reason:'橫式廣告固定 2 區。'}}
+    :isPortrait(S)&&S.panels===1&&S.cab?{total:{value:true,reason:'此版面沒有準備總數。'}}:{});render();
 }
 document.getElementById('cmp').onclick=e=>{compare=!compare;e.target.setAttribute('aria-pressed',compare);render()};
 document.getElementById('full').onclick=()=>{document.body.classList.add('clean');render()};
