@@ -55,8 +55,78 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
 .total strong{font-size:64px}
 .ad{position:absolute;left:1056px;top:0;width:864px;height:1080px;background:radial-gradient(circle at 30% 30%,#a9703f,transparent 45%),radial-gradient(circle at 75% 70%,#7d3b2a,transparent 50%),#3a2619;display:flex;align-items:center;justify-content:center;color:#fff;font-size:80px}
 
+/* 橫式廣告版面：左側「請取餐」直欄、右上 16:9 廣告、下方「準備中」橫條 */
+.ad.h{left:384px;width:1536px;height:864px}
+.hz .ready{position:absolute;left:20px;top:20px;width:344px;height:1040px}
+.page{position:absolute;font-size:32px;line-height:45px}
+.ready .head .page{right:20px}
+.hz .cab .cell{display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+.hz .cab .cell>:first-child,.hz .cabhead span:first-child,.hz .cabhead span:last-child,.hz .cab .ask{width:auto}
+.hz .cabhead div{display:grid;grid-template-columns:1fr 1fr}
+.hz .cab .badge{margin:0}
+/* 單號太長時：取餐櫃欄縮窄、號碼牌縮小，寬度讓給單號 */
+.hz .cab.slim .cell,.hz .cab.slim .cabhead div{grid-template-columns:1fr 110px}
+.hz .cab.slim .badge{width:88px;height:72px;border-radius:16px;font-size:44px}
+.hz .cab.slim .cabhead div{font-size:32px}
+.hz .cab.slim .cabhead small{font-size:22px}
+.hz .cab.slim .ask{font-size:24px}
+.prepbar{position:absolute;left:384px;top:884px;width:1516px;height:176px;display:flex;border-radius:40px;overflow:hidden;background:#e9e9e9}
+.prepbar .label{position:relative;width:220px;flex:none;background:var(--secondary);padding:20px;text-align:center}
+.prepbar .label .zh{display:block;font-size:48px;line-height:58px}
+.prepbar .label .en{display:block;font-size:28px;line-height:32px}
+.prepbar .label .page{left:0;right:0;bottom:10px}
+.prepbar .grid{min-width:0;padding:16px 0}/* 「更大」138px 需要至少 138px 高 */
+.prepbar .cell{position:relative}
+.prepbar .cell:not(:last-child)::after{content:"";position:absolute;right:0;top:16px;bottom:16px;width:2px;background:var(--text)}/* 分隔線維持設計稿的 112px 高 */
+.prepbar .cell.alert .abn small{font-size:24px;line-height:28px}
+.sum{width:278px;flex:none;background:var(--secondary);padding:20px}
+.sum>div{height:100%;border-radius:40px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;gap:20px;text-align:center}
+.sum span{font-size:28px;line-height:32px}
+.sum small{display:block;font-size:16px;line-height:22px}
+.sum strong{font-size:40px}
+
+/* 直立螢幕（1080×1920）：上方叫號區 1040×530、下方 4:5 廣告 */
+.board.port{width:1080px;height:1920px}
+.ad.p{left:0;top:570px;width:1080px;height:1350px;font-size:108px}
+.top{position:absolute;left:20px;top:20px;width:1040px;height:530px;display:flex;gap:20px}
+.pt .head .zh{font-size:44px;line-height:52px}
+.pt .head .en{font-size:24px;line-height:30px}
+.pt .head .page{right:20px;font-size:28px}
+.pt .cab .cell{display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+.pt .cab .cell>:first-child,.pt .cabhead span:first-child,.pt .cabhead span:last-child,.pt .cab .ask{width:auto}
+.pt .cabhead div{display:grid;grid-template-columns:1fr 1fr;font-size:36px}
+.pt .cabhead small{font-size:24px}
+.pt .cabhead div,.pt .cabhead small{line-height:normal}/* 標題字級固定照設計稿，單號太長時也不縮 */
+.pt .cabhead div+div,.pt .cell.sep{border-left:2px solid var(--text)}
+.pt .badge{width:100px;height:80px;margin:0;font-size:64px}
+.pt .total{gap:40px}
+.pt .total strong{font-size:76px}
+.pt .n3 .total{gap:20px;font-size:36px}
+.pt .n3 .total small{font-size:20px}
+.pt .n3 .total strong{font-size:60px}
+/* 4 區塊的窄欄：不放 icon、頁碼靠右排，字級與號碼牌照設計稿縮小 */
+.pt .n4 .head{justify-content:space-between;padding:0 20px}
+.pt .n4 .head .zh{font-size:40px;line-height:48px}
+.pt .n4 .head .en{font-size:20px;line-height:26px}
+.pt .n4 .head .page{position:static;font-size:24px}
+.pt .n4 .badge{width:88px;height:72px;border-radius:18px;font-size:56px}
+.pt .n4 .cabhead div{font-size:32px}
+.pt .n4 .cabhead small{font-size:20px}
+.pt .n4 .ask{font-size:24px}
+.pt .n4 .abn small{font-size:24px;line-height:28px}
+.pt .n4 .total{gap:12px;font-size:32px;line-height:36px}
+.pt .n4 .total small{font-size:16px;line-height:20px}
+.pt .n4 .total strong{font-size:44px}
+/* 單號太長時縮窄取餐櫃欄（同橫式版面） */
+.pt .cab.slim .cell,.pt .cab.slim .cabhead div{grid-template-columns:1fr var(--slim)}
+.pt .cab.slim .badge{width:88px;height:72px;border-radius:16px;font-size:44px}
+.pt .cab.slim .ask{font-size:24px}
+.pt .cab.tiny .badge{width:72px;height:60px;border-radius:14px;font-size:36px}
+.pt .cab.tiny .ask{font-size:20px}
+.pt .cab.tiny .cell,.pt .cab.tiny .cabhead div{padding-right:6px}/* 「取餐櫃」不要貼到卡片右緣 */
+
 #area.compare .holder{box-shadow:none;outline:1px solid #000}
-.board.na{display:flex;align-items:center;justify-content:center;background:#2b2d31;color:#8d9096;font-size:80px}
+.board.na{display:flex;text-align:center;align-items:center;justify-content:center;background:#2b2d31;color:#8d9096;font-size:80px}
 .tag{position:absolute;font-size:13px;color:#fff;white-space:nowrap}
 .tag em{font-style:normal;color:#ffc24d;margin-left:8px}
 
@@ -120,7 +190,7 @@ const SETTINGS=[['size','單號文字大小',[['default','預設'],['large','更
  ['density','訂單顯示欄數',[['default','預設'],['more','更多']]]];
 const SIM=[['format','單號格式',[['short','3 碼'],['four','4 碼'],['long','8 碼'],['panda','英數']]],
  ['panels','看板區塊數',[[1,'1'],[2,'2'],[3,'3'],[4,'4']]],
- ['ad','廣告版面',[[false,'無'],[true,'有']]],
+ ['ad','廣告版面',[[false,'無'],['v','直式'],['h','橫式'],['p','直立螢幕']]],
  ['cab','取餐櫃',[[false,'無'],[true,'有']]],
  ['total','準備總數',[[false,'隱藏'],[true,'顯示']]],
  ['alert','異常訂單',[[false,'無'],[true,'有']]]];
@@ -134,10 +204,14 @@ function orderNo(format,start,i){
   if(format==='panda'){const a='qwxdjmzkeoisc';let s='';for(let k=0;k<4;k++)s+=a[(n*(k+3)+k*5)%a.length];return 'abcd-'+s}
   return String(n).padStart(3,'0');
 }
-const isAd=s=>s.ad;
+const isAd=s=>s.ad==='v'; // 直式廣告（右側）
+const isWide=s=>s.ad==='h'; // 橫式廣告（右上）
+const isPortrait=s=>s.ad==='p'; // 直立螢幕（廣告在下方）
+const boardSize=s=>isPortrait(s)?[1080,1920]:[1920,1080];
 const panelCount=s=>s.panels;
 
 /* 欄數＝「設定允許的上限」與「單號放得下的欄數」取小值：字級優先 */
+const SLIM_BELOW=64,SLIM_W=110; // 橫式＋取餐櫃：單號低於 64px 時，取餐櫃欄改為 110px
 const GAP_EM=.55;   // 最小欄距＝字級的 0.55 倍（接近一個數字寬）
 const GAP_TIGHT=.25; // 「更大」＋「更多」：收窄欄距以多排一欄，字級維持 138px
 const TOLERANCE={default:.9,more:.8}; // 為了多排一欄，最長單號最多縮到目標字級的 90%（預設）／80%（更多）
@@ -147,7 +221,115 @@ function colCap(w,s,cab){ // cab＝這個區塊本身有沒有取餐櫃號碼牌
 }
 /* 數字一律用 0 的寬度量：避免 1、7 較窄，造成相同位數的區塊排出不同欄數或字級 */
 const widthOf=(no,px)=>textW(no.replace(/\d/g,'0'),px);
+/* 橫式廣告：固定「請取餐＋準備中」兩區，沿用同一套字級／欄數規則 */
+function buildH(s){
+  const large=s.size==='large',more=s.density==='more';
+  const sample=start=>Array.from({length:SAMPLE},(_,i)=>orderNo(s.format,start,i));
+  const readyNos=sample(1),prepNos=sample(17),allNos=[...readyNos,...prepNos];
+  const layout=(prep,cab)=>{
+    const w=prep?1516-220-(s.total?278:0):344;
+    const rows=prep?1:large?5:cab?6:7;
+    const cap=prep?(s.total?[5,7]:[7,9])[more?1:0]:cab?1:[1,2][more?1:0];
+    const target=large?138:cab?72:80;
+    const gap=cab?12:target*(prep?(large&&more?GAP_TIGHT:GAP_EM):GAP_TIGHT);
+    const longest=Math.max(...allNos.map(no=>widthOf(no,target)));
+    let extra=cab?w/2:0; // 取餐櫃版型：右半欄給號碼牌
+    const slim=cab&&Math.floor(target*(w-extra)/(longest+gap))<SLIM_BELOW;
+    if(slim) extra=SLIM_W;
+    const cols=Math.max(1,Math.min(cap,Math.floor(w/((longest+gap)*(large?1:TOLERANCE[s.density])+extra))));
+    const fits=Math.floor(target*(w/cols-extra)/(longest+gap));
+    return {prep,cab,slim,w,rows,cap,target,cols,per:rows*cols,px:Math.min(target,fits)};
+  };
+  const ready=layout(false,s.cab),prep=layout(true,false);
+  // 「準備中」不受取餐櫃影響：字級照沒有取餐櫃時；取餐區只會一樣或更小
+  const plain=Math.min(prep.px,layout(false,false).px);
+  const boxed=s.cab?Math.min(ready.px,plain):null;
+  if(!s.cab) ready.px=plain;else ready.px=boxed;
+  prep.px=plain;
+  // 單行橫條：字級被取餐欄限制而變小時，用實際字級重算欄數
+  const need=Math.max(...allNos.map(no=>widthOf(no,plain)))+plain*(large&&more?GAP_TIGHT:GAP_EM);
+  prep.cols=Math.max(prep.cols,Math.min(prep.cap,Math.floor(prep.w/need)));prep.per=prep.cols;
+  let shown=0,shrunk=0;
+  const cells=(l,nos)=>Array.from({length:l.per},(_,i)=>{
+    shown++;if(l.px<l.target*.95)shrunk++;
+    const bad=s.alert&&i===0&&(l.prep||l.cab);
+    const num=bad?`<span class="abn"><span class="no">${nos[i]}</span><small>異常訂單</small></span>`:`<span class="no">${nos[i]}</span>`;
+    const slot=!l.cab?'':bad?'<span class="ask">請洽店家</span>':`<span class="badge">${String(i%40+1).padStart(2,'0')}</span>`;
+    const last=!l.prep&&i%l.rows===l.rows-1?' last':'';
+    return `<div class="cell${bad?' alert':''}${last}" style="font-size:${l.px}px">${num}${slot}</div>`;
+  }).join('');
+  const tpl=l=>`grid-template-columns:repeat(${l.cols},minmax(0,1fr));grid-template-rows:repeat(${l.rows},minmax(0,1fr))`;
+  const readyH=920-(s.cab?110:0);
+  const html=`<div class="board hz"><div class="ad h">廣告影片/圖片</div>
+    <section class="col ready${s.cab?' cab':''}${ready.slim?' slim':''}" style="--abn:${Math.floor(readyH/ready.rows)-40}px;background:${PANELS.dine.tint}">
+      <div class="head" style="--head:${PANELS.dine.head};background:var(--head)"><span class="txt"><span class="zh">請取餐</span><span class="en">Ready</span></span><span class="page">1/2</span></div>
+      <div class="body">${s.cab?'<div class="cabhead"><div><span>單號<small>Order No.</small></span><span>取餐櫃<small>Cabinet</small></span></div></div>':''}
+      <div class="grid" style="${tpl(ready)}">${cells(ready,readyNos)}</div></div>
+    </section>
+    <section class="prepbar" style="--abn:80px">
+      <div class="label"><span class="zh">準備中</span><span class="en">Preparing</span><span class="page">1/1</span></div>
+      <div class="grid" style="flex:1;${tpl(prep)}">${cells(prep,prepNos)}</div>
+      ${s.total?`<div class="sum"><div><span>準備總數<small>Preparing Orders</small></span><strong>${prep.per}</strong></div></div>`:''}
+    </section></div>`;
+  const min=Math.min(ready.px,prep.px);
+  return {html,size:boxed??plain,prep:{px:plain,cols:prep.cols},
+    stat:{cols:ready.cols,cap:ready.cap,rows:ready.rows,per:ready.per,target:ready.target,plain,boxed,shrunk,shown,min,bar:prep.per}};
+}
+/* 直立螢幕：叫號區並排在上方；只有 1 區塊時，開取餐櫃顯示「內用取餐」、否則顯示「準備中」（依設計稿） */
+function buildP(s){
+  const large=s.size==='large',more=s.density==='more',n=s.panels;
+  const keys=n===1?[s.cab?'dine':'prep']:SETS[n],w=(1040-20*(n-1))/n;
+  const sample=start=>Array.from({length:SAMPLE},(_,i)=>orderNo(s.format,start,i));
+  const allNos=keys.flatMap(k=>sample(PANELS[k].start));
+  const layout=(key,cab)=>{
+    const prep=key==='prep',total=prep&&s.total;
+    const gridH=410-(cab?110:0)-(total?120:0);
+    const rows=large?2:cab||total?3:4;
+    const base=cab&&n===4?56:64,target=large?138:base;
+    const cap=cab?(n===1?2:1):(n===1?[4,5]:n===2?[2,3]:[1,2])[more?1:0];
+    const gap=cab?12:target*(cap>1&&!(large&&more)?GAP_EM:GAP_TIGHT);
+    const longest=Math.max(...allNos.map(no=>widthOf(no,target)));
+    const tol=large?1:TOLERANCE[s.density];
+    const cols=cab?(cap===2&&(longest+gap)*tol<=w/4?2:1)
+      :Math.max(1,Math.min(cap,Math.floor(w/((longest+gap)*tol))));
+    let extra=cab?w/cols/2:0,slim=0;
+    if(cab&&Math.floor(target*(w/cols-extra)/(longest+gap))<Math.min(SLIM_BELOW,base*.9)) extra=slim=w/cols>=300?SLIM_W:100; // 100＝放得下設計稿字級的「取餐櫃」
+    const fits=Math.floor(target*(w/cols-extra)/(longest+gap));
+    return {key,prep,cab,total,slim,gridH,rows,cap,target,cols,per:rows*cols,px:Math.min(target,fits)};
+  };
+  // 「準備中」不受取餐櫃影響：字級照沒有取餐櫃時；取餐區只會一樣或更小
+  const flat=Math.min(...keys.map(k=>layout(k,false).px));
+  const layouts=keys.map(k=>layout(k,s.cab&&k!=='prep'));
+  const boxes=layouts.filter(l=>l.cab).map(l=>l.px);
+  const boxed=boxes.length?Math.min(...boxes,...(n===1?[]:[flat])):null;
+  const plain=n===1&&boxed!==null?boxed:flat;
+  let shown=0,shrunk=0,min=Infinity,info;
+  const html=layouts.map(l=>{
+    const panel=PANELS[l.key],px=l.cab?boxed:plain,nos=sample(panel.start);
+    if(!info||!l.prep) info={cols:l.cols,cap:l.cap,rows:l.rows,per:l.per,target:l.target};
+    const cells=Array.from({length:l.per},(_,i)=>{
+      shown++;min=Math.min(min,px);if(px<l.target*.95)shrunk++;
+      const bad=s.alert&&i===0&&(l.prep||(l.cab&&l.key==='dine'));
+      const num=bad?`<span class="abn"><span class="no">${nos[i]}</span><small>異常訂單</small></span>`:`<span class="no">${nos[i]}</span>`;
+      const slot=!l.cab?'':bad?'<span class="ask">請洽店家</span>':`<span class="badge">${String(i%40+1).padStart(2,'0')}</span>`;
+      const last=i%l.rows===l.rows-1?' last':'',sep=l.cab&&i>=l.rows?' sep':'';
+      return `<div class="cell${bad?' alert':''}${last}${sep}" style="font-size:${px}px">${num}${slot}</div>`;
+    }).join('');
+    const cls=`col n${n}${l.prep?' prep':''}${l.cab?' cab':''}${l.slim?' slim':''}${l.slim===100?' tiny':''}`;
+    return `<section class="${cls}" style="--abn:${Math.floor(l.gridH/l.rows)-40}px;--slim:${l.slim}px;--head:${panel.head};background:${panel.tint}">
+      <div class="head">${n<=2?`<img src="${ICON[l.key]}" alt="">`:''}<span class="txt"><span class="zh">${panel.zh}</span><span class="en">${panel.en}</span></span><span class="page">${l.prep?'1/2':'1/1'}</span></div>
+      <div class="body">${l.cab?`<div class="cabhead" style="grid-template-columns:repeat(${l.cols},1fr)">${'<div><span>單號<small>Order No.</small></span><span>取餐櫃<small>Cabinet</small></span></div>'.repeat(l.cols)}</div>`:''}
+      <div class="grid" style="grid-template-columns:repeat(${l.cols},minmax(0,1fr));grid-template-rows:repeat(${l.rows},minmax(0,1fr))">${cells}</div></div>
+      ${l.total?`<div class="total"><span>準備總數<small>Preparing Orders</small></span><strong>${l.per}</strong></div>`:''}
+    </section>`;
+  }).join('');
+  return {html:`<div class="board port pt"><div class="ad p">廣告影片/圖片</div><div class="top">${html}</div></div>`,
+    size:boxed??plain,prep:{px:plain,cols:layouts[0].cols},
+    stat:{...info,plain,boxed,shrunk,shown,min}};
+}
 function build(s){
+  if(isWide(s)) return buildH(s);
+  if(isPortrait(s)) return buildP(s);
   const n=panelCount(s),area=isAd(s)?976:1840,between=isAd(s)?20:40;
   // 有廣告且 3、4 區塊：取餐區塊排上排，「準備中」整排放下面（依設計稿）
   const stacked=isAd(s)&&n>=3,large=s.size==='large';
@@ -213,23 +395,26 @@ function build(s){
 }
 
 function place(el,x,y,scale,html){
+  const [bw,bh]=boardSize(S);
   const h=document.createElement('div');h.className='holder';
-  Object.assign(h.style,{left:x+'px',top:y+'px',width:1920*scale+'px',height:1080*scale+'px'});
+  Object.assign(h.style,{left:x+'px',top:y+'px',width:bw*scale+'px',height:bh*scale+'px'});
   h.innerHTML=html;h.firstChild.style.transform=`scale(${scale})`;el.appendChild(h);
 }
 function render(){
   const area=document.getElementById('area');area.innerHTML='';area.classList.toggle('compare',compare);
-  const W=area.clientWidth,H=area.clientHeight,cur=build(S);
+  const W=area.clientWidth,H=area.clientHeight,cur=build(S),[bw,bh]=boardSize(S);
+  document.querySelector('.bar span').textContent=`${bw} × ${bh} 等比縮放`;
   if(!compare){
-    const k=Math.min((W-32)/1920,(H-32)/1080);
-    place(area,(W-1920*k)/2,(H-1080*k)/2,k,cur.html);
+    const k=Math.min((W-32)/bw,(H-32)/bh);
+    place(area,(W-bw*k)/2,(H-bh*k)/2,k,cur.html);
   }else{
-    const k=Math.min((W-48)/3840,(H-80)/2160),ox=(W-3840*k-16)/2,oy=(H-2160*k-56)/2;
+    const per=isPortrait(S)?4:2,lines=4/per; // 直立螢幕四個並排成一列
+    const k=Math.min((W-32-16*(per-1))/(bw*per),(H-32-30*lines)/(bh*lines)),ox=(W-bw*per*k-16*(per-1))/2,oy=(H-bh*lines*k-30*lines)/2;
     [['default','default'],['large','default'],['default','more'],['large','more']].forEach(([size,density],i)=>{
-      const b=build({...S,size,density}),x=ox+(i%2)*(1920*k+16),y=oy+24+Math.floor(i/2)*(1080*k+30);
+      const b=build({...S,size,density}),x=ox+(i%per)*(bw*k+16),y=oy+24+Math.floor(i/per)*(bh*k+30);
       // 實際選不到的組合不畫畫面，避免看起來像「字沒放大、列數卻變少」
       const na=size!=='large'?'':!canEnlarge()?'此版型無法放大文字':density==='more'&&!moreWorks('large')?'此版型無法同時選用':'';
-      place(area,x,y,k,na?`<div class="board na">${na}</div>`:b.html);
+      place(area,x,y,k,na?`<div class="board na${isPortrait(S)?' port':''}">${na}</div>`:b.html);
       const t=document.createElement('div');t.className='tag';t.style.left=x+'px';t.style.top=(y-20)+'px';
       t.innerHTML=`文字${size==='large'?'更大':'預設'} ＋ 欄數${density==='more'?'更多':'預設'}<em>${!na&&b.stat.shrunk?b.stat.shrunk+' 筆被縮小':''}</em>`;area.appendChild(t);
     });
@@ -241,7 +426,7 @@ function stats(t){
   let warn='';
   if(smaller) warn=`<span class="warn">本頁 ${t.shrunk}/${t.shown} 筆單號${t.cols===1?'連單欄都放不下，已':'為多排一欄'}自動縮小（目前 ${t.min}px）。</span>`;
   const capNote=t.cols<t.cap&&S.density==='more'?`<span class="warn">${S.size==='large'?'':'單號較長，'}為維持字級，欄數為 ${t.cols} 欄（此設定上限 ${t.cap} 欄）。</span>`:'';
-  document.getElementById('stat').innerHTML=`<div><span>每欄位排列</span><b>${t.cols} 欄 × ${t.rows} 列＝${t.per} 筆</b></div>
+  document.getElementById('stat').innerHTML=`<div><span>${t.bar?'請取餐排列':'每欄位排列'}</span><b>${t.cols} 欄 × ${t.rows} 列＝${t.per} 筆</b></div>${t.bar?`<div><span>準備中橫條</span><b>${t.bar} 筆</b></div>`:''}
    <div><span>單號字級</span><b>${t.boxed&&t.plain!==t.boxed?`準備中 ${t.plain}px・取餐 ${t.boxed}px`:`${t.min}px`}</b></div>${capNote}${warn}`;
 }
 /* 在指定文字大小下，「更多」是否真的能多排出欄位 */
@@ -272,7 +457,7 @@ function controls(id,defs,lock={}){
     const f=document.createElement('div');f.className='field';f.innerHTML=`<label>${label}</label><div class="seg" role="group" aria-label="${label}"></div>`;
     opts.forEach(([v,text])=>{
       const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',S[key]===v);
-      b.disabled=lock[key]?.value===v;
+      b.disabled=[].concat(lock[key]?.value??[]).includes(v);
       b.onclick=()=>{S[key]=v;refresh()};
       f.lastChild.appendChild(b);
     });
@@ -281,10 +466,13 @@ function controls(id,defs,lock={}){
   });
 }
 function refresh(){
+  if(isWide(S)) S.panels=2;
   // 切換情境後若「更多」已失效，退回「預設」（以放大文字優先）
   if(S.size==='large'&&!canEnlarge()) S.size='default';
   if(S.density==='more'&&!moreWorks(S.size)) S.density='default';
-  controls('settings',SETTINGS,locks());controls('sim',SIM);render();
+  controls('settings',SETTINGS,locks());controls('sim',SIM,isWide(S)
+    ?{panels:{value:[1,3,4],reason:'橫式廣告固定為「請取餐＋準備中」兩區。'}}
+    :isPortrait(S)&&S.panels===1&&S.cab?{total:{value:true,reason:'直立螢幕 1 區塊開取餐櫃時顯示「內用取餐」，沒有準備總數。'}}:{});render();
 }
 document.getElementById('cmp').onclick=e=>{compare=!compare;e.target.setAttribute('aria-pressed',compare);render()};
 document.getElementById('full').onclick=()=>{document.body.classList.add('clean');render()};
